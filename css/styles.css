@@ -73,7 +73,7 @@ button {
 a {
   color: inherit;
   text-decoration: none;
- }
+}
 
 
 
@@ -139,31 +139,33 @@ a:focus-visible,
   flex-wrap: wrap;
 
 }
+
 /* =========================================== */
 /* GNB 텍스트 롤링 */
 .rolling {
-    display: inline-block;
-    height: 1.4em;
-    line-height: 1.4em;
-    overflow: hidden;
+  display: inline-block;
+  height: 1.4em;
+  line-height: 1.4em;
+  overflow: hidden;
 }
 
 .rolling span {
-    display: block;
-    position: relative;
-    transition: transform 0.3s ease;
+  display: block;
+  position: relative;
+  transition: transform 0.3s ease;
 }
 
 .rolling span::after {
-    content: attr(data-text);
-    display: block;
-    color: inherit;
+  content: attr(data-text);
+  display: block;
+  color: inherit;
 }
 
 .rolling:hover span {
-    transform: translateY(-50%);
-    color:#fff;
+  transform: translateY(-50%);
+  color: #fff;
 }
+
 /* =========================================== */
 
 
@@ -542,6 +544,7 @@ a:focus-visible,
   margin-top: 280px;
   justify-self: end
 }
+
 .reels__item:nth-child(4) {
   margin-top: 150px;
   justify-self: end
@@ -1154,7 +1157,7 @@ body.is-modal-open {
 
 /* 임시 콘텐츠 번호: 실제 이미지로 교체할 때 해당 span을 삭제하세요. */
 .artwork__placeholder {
-   position: absolute;
+  position: absolute;
   top: 20px;
   left: 20px;
   z-index: 1;
@@ -1915,7 +1918,7 @@ body {
   width: min(100%, var(--hero-native-width));
   height: auto;
   max-height: none;
-  aspect-ratio:  16 / 9;
+  aspect-ratio: 16 / 9;
   object-fit: contain;
 }
 
@@ -1994,7 +1997,7 @@ html {
 /* 시안2: 동일한 폰트/크기/간격, 색상만 교체 */
 :root[data-theme=alternate] .site-header {
   background: var(--header-alternate);
-        
+
 }
 
 :root[data-theme=alternate] .site-nav {
@@ -2096,157 +2099,154 @@ html {
 
 /* 시안2 전용 고양이 TOP 버튼 */
 :root[data-theme=alternate] .back-to-top {
-    width: 66px;
-    height: 66px;
-    border: none;
-    border-radius: 0;
-    background: transparent url('../images/paw.png') center / contain no-repeat;
-    font-size: 0;
-    padding: 0;
-    /* transition: none; */
+  width: 66px;
+  height: 66px;
+  border: none;
+  border-radius: 0;
+  background: transparent url('../images/paw.png') center / contain no-repeat;
+  font-size: 0;
+  padding: 0;
+  /* transition: none; */
 }
 
 /* 고양이 발바닥 호버 */
 :root[data-theme=alternate] .back-to-top:hover {
-    background-image: url('../images/paw_hover.png');
-    transition: all 0.5s;
+  background-image: url('../images/paw_hover.png');
+  transition: all 0.5s;
 }
 
 /* 클릭할 때 살짝 눌리는 효과 */
 :root[data-theme=alternate] .back-to-top:active {
-    scale: 0.93;
-    /* transition: all 0.5s; */
+  scale: 0.93;
+  /* transition: all 0.5s; */
 }
 
 /* 시안1 TOP 버튼 - 호버 전 */
 :root:not([data-theme=alternate]) .back-to-top {
-    width: 66px;
-    height: 66px;
-    background: transparent url('../images/top.png') center / contain no-repeat;
-    border: none;
-    border-radius: 0;
-    font-size: 0;
-    padding: 0;
-    transition: none;
-    /* transition: all 0.5s; */
+  width: 66px;
+  height: 66px;
+  background: transparent url('../images/top.png') center / contain no-repeat;
+  border: none;
+  border-radius: 0;
+  font-size: 0;
+  padding: 0;
+  transition: none;
+  /* transition: all 0.5s; */
 }
 
 /* 시안1 TOP 버튼 - 호버 후 */
 :root:not([data-theme=alternate]) .back-to-top:hover {
-    background: transparent url('../images/top-hover.png') center / contain no-repeat;
-    transition: all 0.5s;
+  background: transparent url('../images/top-hover.png') center / contain no-repeat;
+  transition: all 0.5s;
 }
 
 .back-to-top::after {
-    content: "TOP";
-    position: absolute;
-    top: -30%;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: 'Anton', sans-serif;
-    font-size: 14px;
-    letter-spacing: 1px;
-    color: #E40265;
-    transition: color 0.2s ease;
-    transition: all 0.3s;
+  content: "TOP";
+  position: absolute;
+  top: -30%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Anton', sans-serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #E40265;
+  transition: color 0.2s ease;
+  transition: all 0.3s;
 }
 
 .back-to-top:hover::after {
-    transform:translate(-50%, -10px);
-    transition: all 0.3s;
+  transform: translate(-50%, -10px);
+  transition: all 0.3s;
 }
 
 /* 시안1, 2 모바일 TOP 버튼 공통 */
 @media (max-width: 600px) {
-    :root:not([data-theme=alternate]) .back-to-top,
-    :root[data-theme=alternate] .back-to-top {
-        width: 50px;
-        height: 50px;
-    }
 
-    .back-to-top::after {
-        font-size: 12px;
-    }
+  :root:not([data-theme=alternate]) .back-to-top,
+  :root[data-theme=alternate] .back-to-top {
+    width: 50px;
+    height: 50px;
+  }
+
+  .back-to-top::after {
+    font-size: 12px;
+  }
 }
 
 
 /* 커스텀 마우스 커서 */
 @media (min-width: 1201px) and (hover: hover) and (pointer: fine) {
 
-    :root {
-        --cursor-color: #2541D8;
-        --cursor-point: #D9488B;
-    }
-    :root[data-theme="alternate"] {
+  :root {
+    --cursor-color: #2541D8;
+    --cursor-point: #D9488B;
+  }
+
+  :root[data-theme="alternate"] {
     --cursor-color: #D9488B;
     --cursor-point: #2541D8;
+  }
+
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
+
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 22px;
+    height: 24px;
+    pointer-events: none;
+    z-index: 999999;
+    visibility: hidden;
+    overflow: visible;
+    filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
+  }
+
+  .custom-cursor.is-visible {
+    visibility: visible;
+  }
+
+  .custom-cursor path {
+    fill: transparent;
+    stroke: var(--cursor-color);
+    stroke-width: 29;
+    transition: fill 0.15s ease;
+  }
+
+  .custom-cursor.is-hover path {
+    fill: var(--cursor-color);
+  }
+
+  .custom-cursor circle {
+    fill: var(--cursor-point);
+  }
+
+  .cursor-spark {
+    position: fixed;
+    width: 1.5px;
+    height: 5px;
+    background: var(--cursor-point);
+    pointer-events: none;
+    z-index: 999999;
+    animation: cursor-pop 0.32s ease-out forwards;
+  }
+
+  @keyframes cursor-pop {
+    from {
+      opacity: 1;
+      transform: translate(-50%, -50%) rotate(var(--angle));
+    }
+
+    to {
+      opacity: 0;
+      transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) rotate(var(--angle));
+    }
+  }
 }
 
-     html.custom-cursor-active,
-    html.custom-cursor-active * {
-        cursor: none !important;
-    }
-
-    .custom-cursor {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 22px;
-        height: 24px;
-        pointer-events: none;
-        z-index: 999999;
-        visibility: hidden;
-        overflow: visible;
-        filter: drop-shadow(1px 0 0 #fff)
-        drop-shadow(-1px 0 0 #fff)
-        drop-shadow(0 1px 0 #fff)
-        drop-shadow(0 -1px 0 #fff);
-    }
-
-    .custom-cursor.is-visible {
-        visibility: visible;
-    }
-
-    .custom-cursor path {
-        fill: transparent;
-        stroke: var(--cursor-color);
-        stroke-width: 29;
-        transition: fill 0.15s ease;
-    }
-
-    .custom-cursor.is-hover path {
-        fill: var(--cursor-color);
-    }
-
-    .custom-cursor circle {
-        fill: var(--cursor-point);
-    }
-
-    .cursor-spark {
-        position: fixed;
-        width: 1.5px;
-        height: 5px;
-        background: var(--cursor-point);
-        pointer-events: none;
-        z-index: 999999;
-        animation: cursor-pop 0.32s ease-out forwards;
-    }
-
-    @keyframes cursor-pop {
-        from {
-            opacity: 1;
-            transform: translate(-50%, -50%)
-                       rotate(var(--angle));
-        }
-
-        to {
-            opacity: 0;
-            transform: translate(-50%, -50%)
-                       translate(var(--dx), var(--dy))
-                       rotate(var(--angle));
-        }
-    }
-}
 /* 18. Reels: 사진 썸네일 + 호버 재생 표시. 팝업은 기존 main.js 사용 */
 .reels__thumbnail {
   display: block;
@@ -2265,6 +2265,7 @@ html {
 .reels__item:focus-visible .reels__thumbnail {
   transform: scale(1.01);
 }
+
 .reels__play {
   position: absolute;
   left: 50%;
@@ -2305,20 +2306,44 @@ html {
   pointer-events: none;
   z-index: 1;
 }
+
 .reels__item:hover::after,
-.reels__item:focus-visible::after { opacity: 1; }
-.reels__play { z-index: 2; }
+.reels__item:focus-visible::after {
+  opacity: 1;
+}
+
+.reels__play {
+  z-index: 2;
+}
+
 .reels__item:hover .reels__play,
-.reels__item:focus-visible .reels__play { opacity: 1; }
-.reels__item:nth-child(6) { margin-top: 150px; justify-self: end; }
+.reels__item:focus-visible .reels__play {
+  opacity: 1;
+}
+
+.reels__item:nth-child(6) {
+  margin-top: 150px;
+  justify-self: end;
+}
+
 @media (max-width: 1200px) {
-  .reels__item:nth-child(6) { margin-top: 180px; }
+  .reels__item:nth-child(6) {
+    margin-top: 180px;
+  }
 }
+
 @media (max-width: 600px) {
-  .reels__item:nth-child(6) { margin-top: 75px; }
+  .reels__item:nth-child(6) {
+    margin-top: 75px;
+  }
 }
+
 /* 터치 화면에서는 호버 없이도 재생 가능한 아이템임을 표시 */
-@media (hover: none) { .reels__play { opacity: 1; } }
+@media (hover: none) {
+  .reels__play {
+    opacity: 1;
+  }
+}
 
 /* 19. 릴스 간격: 각 열을 독립적으로 쌓아 이전 행 높이 때문에 생기는 빈 공간 제거 */
 .reels__gallery {
@@ -2327,10 +2352,27 @@ html {
   --reels-right-offset: 100px;
   gap: var(--reels-column-gap);
 }
-.reels__column { display: flex; flex-direction: column; gap: var(--reels-row-gap); min-width: 0; }
-.reels__column--right { padding-top: var(--reels-right-offset); align-items: flex-end; }
+
+.reels__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--reels-row-gap);
+  min-width: 0;
+}
+
+.reels__column--right {
+  padding-top: var(--reels-right-offset);
+  align-items: flex-end;
+}
+
 /* 기존 nth-child 여백을 초기화: 5~7번도 1~4번과 동일한 세로 간격 사용 */
-.reels__column > .reels__item { margin-top: 0; aspect-ratio: var(--reels-image-ratio); flex-shrink: 0; position: relative; }
+.reels__column>.reels__item {
+  margin-top: 0;
+  aspect-ratio: var(--reels-image-ratio);
+  flex-shrink: 0;
+  position: relative;
+}
+
 /* 프레임은 HTML의 --reels-image-ratio로 고정. 이미지는 레이아웃에서 분리해 내부에서만 확대. */
 /* 확대 전환 중 경계 픽셀 틈을 막도록 사진만 사방 1px 여유 있게 배치 */
 .reels__column .reels__thumbnail {
@@ -2341,65 +2383,269 @@ html {
   max-width: none;
   object-fit: cover;
 }
-.reels__column > .reels__item {
+
+.reels__column>.reels__item {
   contain: paint;
   clip-path: inset(0);
 }
+
 @media (max-width: 1200px) {
-  .reels__gallery { --reels-row-gap: 90px; --reels-column-gap: 36px; --reels-right-offset: 60px; }
+  .reels__gallery {
+    --reels-row-gap: 90px;
+    --reels-column-gap: 36px;
+    --reels-right-offset: 60px;
+  }
 }
+
 @media (max-width: 600px) {
-  .reels__gallery { --reels-row-gap: 52px; --reels-column-gap: 24px; --reels-right-offset: 32px; }
+  .reels__gallery {
+    --reels-row-gap: 52px;
+    --reels-column-gap: 24px;
+    --reels-right-offset: 32px;
+  }
 }
 
 /* 참고 이미지처럼 세로형은 가로형 너비의 약 2/3, 좌우 바깥쪽 정렬 */
-.reels__column > .reels__item--portrait { width: 67%; }
+.reels__column>.reels__item--portrait {
+  width: 67%;
+}
 
 /* 가로·세로 공통: 이미지가 호버 판정 영역을 바꾸지 않도록 고정 */
-.reels__item { overflow: hidden; }
-.reels__item .reels__thumbnail { pointer-events: none; }
+.reels__item {
+  overflow: hidden;
+}
+
+.reels__item .reels__thumbnail {
+  pointer-events: none;
+}
 
 /* 20. 릴스 규격: PC 세로 400×600 / 가로 600×400, 좁은 화면은 같은 비율로 축소 */
-.reels__column > .reels__item--portrait { width: min(400px, 66.6667%); aspect-ratio: 2 / 3; }
-.reels__column > .reels__item--landscape { width: min(600px, 100%); aspect-ratio: 3 / 2; }
+.reels__column>.reels__item--portrait {
+  width: min(400px, 66.6667%);
+  aspect-ratio: 2 / 3;
+}
+
+.reels__column>.reels__item--landscape {
+  width: min(600px, 100%);
+  aspect-ratio: 3 / 2;
+}
+
 /* PC: 왼쪽은 기존 이너의 34% 유지, 오른쪽은 이너 밖으로 확장 허용 */
 @media (min-width: 1201px) {
-  .reels__grid { grid-template-columns: 34% 1056px; }
+  .reels__grid {
+    grid-template-columns: 34% 1056px;
+  }
+
   /* 600px 열의 빈 200px을 공유: 실제 사진 가장자리 간격은 56px */
-  .reels__gallery { grid-template-columns: 400px 600px; --reels-column-gap: 56px; --reels-right-offset: 290px; }
-  .reels__column { width: 600px; }
-  .reels__column--right { gap: 120px; }
-  .reels__column > .reels__item--portrait { width: 400px; }
-  .reels__column > .reels__item--landscape { width: 600px; }
+  .reels__gallery {
+    grid-template-columns: 400px 600px;
+    --reels-column-gap: 56px;
+    --reels-right-offset: 290px;
+  }
+
+  .reels__column {
+    width: 600px;
+  }
+
+  .reels__column--right {
+    gap: 120px;
+  }
+
+  .reels__column>.reels__item--portrait {
+    width: 400px;
+  }
+
+  .reels__column>.reels__item--landscape {
+    width: 600px;
+  }
 }
+
 /* 세로 영상은 화면 높이에 맞춰 좁은 팝업으로 표시. 원본 영상은 자르지 않음 */
 .media-dialog--portrait {
   width: min(440px, 92vw, calc(70dvh * var(--popup-video-ratio, 0.5625) + 50px));
 }
+
 .media-dialog--portrait .media-dialog__body video {
   width: 100%;
   height: auto;
   max-height: 70dvh;
   object-fit: contain;
 }
-.media-dialog--portrait .media-dialog__header { gap: 8px; }
-.media-dialog--portrait .media-dialog__header h2 { font-size: 16px; overflow-wrap: anywhere; }
-.media-dialog--portrait .media-dialog__header button { flex-shrink: 0; }
+
+.media-dialog--portrait .media-dialog__header {
+  gap: 8px;
+}
+
+.media-dialog--portrait .media-dialog__header h2 {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.media-dialog--portrait .media-dialog__header button {
+  flex-shrink: 0;
+}
 
 
 /* PC에서 왼쪽 열의 두 번째 썸네일만 조절 */
 @media (min-width: 1201px) {
-  .reels__column--right > .reels__item:nth-child(2) {
+  .reels__column--right>.reels__item:nth-child(2) {
     margin-top: 30px;
   }
 
-  .reels__column--left > .reels__item:nth-child(3) {
+  .reels__column--left>.reels__item:nth-child(3) {
     margin-top: -90px;
   }
-  .reels__column--right > .reels__item:nth-child(3) {
+
+  .reels__column--right>.reels__item:nth-child(3) {
     margin-top: -70px;
   }
-    .reels__column--right > .reels__item:nth-child(4) {
+
+  .reels__column--right>.reels__item:nth-child(4) {
     margin-top: -68px;
   }
+}
+
+/* ================================= */
+/* 모바일 햄버거 메뉴 */
+/* ================================= */
+
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 600px) {
+
+  :root {
+    --header-height: 60px;
+  }
+
+  body {
+    margin-top: 0;
+  }
+
+  /* 모바일 헤더 */
+  .site-header {
+    position: sticky;
+    top: 0;
+    height: auto;
+    min-height: 60px;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    overflow: visible;
+  }
+
+  /* 햄버거 버튼 */
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 9px;
+    width: 40px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    color: var(--nav-blue);
+    margin: 8px 0;
+  }
+
+  .menu-toggle span {
+    display: block;
+    height: 3px;
+    background: currentColor;
+    transition: transform .3s ease,
+      width .3s ease;
+  }
+
+  .menu-toggle span:nth-child(1) {
+    width: 34px;
+  }
+
+  .menu-toggle span:nth-child(2) {
+    width: 21px;
+  }
+
+  /* 오른쪽 테마 토글 */
+  .theme-toggle {
+    right: 10px;
+    top: 30px;
+  }
+}
+
+/* 모바일 GNB */
+.site-nav {
+  position: static;
+  order: 3;
+  width: 100%;
+  margin: 0;
+
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  align-items: center;
+
+  column-gap: 24px;
+  row-gap: 18px;
+  padding: 0;
+
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+
+  background: transparent;
+
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+
+  transition: max-height .35s ease,
+    padding .35s ease,
+    opacity .35s ease,
+    visibility .35s ease;
+}
+
+/* 메뉴 왼쪽 열 */
+.site-nav>a:nth-child(odd) {
+  text-align: right;
+}
+
+/* 메뉴 오른쪽 열 */
+.site-nav>a:nth-child(even) {
+  text-align: left;
+}
+
+/* 메뉴 열기 */
+.site-nav.is-open {
+      max-height: 200px;
+    padding: 0 0 24px;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 모바일 텍스트 롤링 효과 해제 */
+.site-nav .rolling:hover span {
+  transform: none;
+  color: inherit;
+}
+
+/* 햄버거 → X */
+.menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  width: 34px;
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* 시안2 컬러 */
+:root[data-theme=alternate] .menu-toggle {
+  color: var(--toggle-pink);
+}
+
+:root[data-theme=alternate] .site-nav {
+  background: transparent;
 }
