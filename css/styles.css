@@ -371,13 +371,13 @@ a:focus-visible,
 /* 05. Artworks: 수동 슬라이드, 위치 전환 520ms */
 .artwork {
   padding: 75px 0 65px;
-  border-block: 0
+  border-block: 0;
 }
 
 .artwork__stage {
   position: relative;
   height: 470px;
-  margin-top: 70px
+  margin-top: 23px;
 }
 
 .artwork__slide {
@@ -388,7 +388,7 @@ a:focus-visible,
   width: 26.4%;
   aspect-ratio: 1;
   background: var(--placeholder);
-  border: 1px solid var(--line);
+  /* border: 1px solid var(--line); */
   padding: 0;
   transform: translateX(-50%)
 }
@@ -1155,16 +1155,59 @@ body.is-modal-open {
   }
 }
 
+.note{
+  text-align: center;
+  margin-top:37px;
+  font-size: 18px;
+}
+.artwork__guide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.artwork__guide svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
 /* 임시 콘텐츠 번호: 실제 이미지로 교체할 때 해당 span을 삭제하세요. */
 .artwork__placeholder {
   position: absolute;
-  top: 20px;
-  left: 20px;
-  z-index: 1;
-  font-size: 22px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  font-size: 28px;
   font-weight: 500;
   color: #fff;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* 검정색 오버레이 */
+.artwork__slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* 호버 효과 */
+.artwork__slide:hover::after,
+.artwork__slide:hover .artwork__placeholder {
+  opacity: 1;
 }
 
 /* 12. 임시 TOP 버튼: 메인 구간을 지나면 표시 */
@@ -1512,7 +1555,7 @@ a:focus-visible,
 .section-subtitle {
   font-weight: 600;
   line-height: 1.4;
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 .artwork__slide {
@@ -2572,7 +2615,7 @@ html {
     right: 10px;
     top: 30px;
   }
-}
+
 
 /* 모바일 GNB */
 .site-nav {
@@ -2619,10 +2662,10 @@ html {
 
 /* 메뉴 열기 */
 .site-nav.is-open {
-      max-height: 200px;
-    padding: 0 0 24px;
-    opacity: 1;
-    visibility: visible;
+  max-height: 200px;
+  padding: 0 0 24px;
+  opacity: 1;
+  visibility: visible;
 }
 
 /* 모바일 텍스트 롤링 효과 해제 */
@@ -2648,4 +2691,5 @@ html {
 
 :root[data-theme=alternate] .site-nav {
   background: transparent;
+}
 }
