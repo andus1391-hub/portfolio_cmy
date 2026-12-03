@@ -392,3 +392,49 @@ dialog.addEventListener('close', () => {
         }
     });
 })();
+
+/* ================================= */
+/* 모바일 햄버거 메뉴 */
+/* ================================= */
+
+(() => {
+
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mobileNav = document.querySelector('.site-nav');
+
+    if (!menuToggle || !mobileNav) return;
+
+    function setMobileMenu(open) {
+
+        mobileNav.classList.toggle('is-open', open);
+
+        menuToggle.setAttribute(
+            'aria-expanded', String(open)
+        );
+
+        menuToggle.setAttribute(
+            'aria-label',
+            open ? '메뉴 닫기' : '메뉴 열기'
+        );
+    }
+
+    menuToggle.addEventListener('click', () => {
+        setMobileMenu(
+            !mobileNav.classList.contains('is-open')
+        );
+    });
+
+    /* 메뉴 클릭 시 자동 닫기 */
+    mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            setMobileMenu(false);
+        });
+    });
+
+    /* 화면 크기 변경 시 초기화 */
+    window.matchMedia('(max-width: 600px)')
+        .addEventListener('change', () => {
+            setMobileMenu(false);
+        });
+
+})();
