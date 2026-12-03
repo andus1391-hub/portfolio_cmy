@@ -109,7 +109,7 @@ document.querySelectorAll('.branding').forEach(section => {
   const next = section.querySelector('[data-art-next]');
   const status = section.querySelector('[data-art-status]');
   if (!slides.length) { prev.disabled = next.disabled = true; return; }
-  let activeIndex = Math.min(2, slides.length - 1);
+  let activeIndex = 0;
   dots.replaceChildren();
   const dotButtons = slides.map((slide, index) => {
     const dot = document.createElement('button');
