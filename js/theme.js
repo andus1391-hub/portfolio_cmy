@@ -14,6 +14,6 @@
     hero.pause();
     hero.setAttribute('src', source);
     hero.load();
-    hero.play().catch(() => {});
+    hero.play().catch(() => { });
   });
 })();
