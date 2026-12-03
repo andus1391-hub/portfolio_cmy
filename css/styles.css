@@ -13,7 +13,7 @@
   --brand-pink: #d9488b;
   --header-pink: rgba(228, 2, 101, 0.7);
   --nav-blue: #243DB5;
-  --toggle-pink: #ff0080;
+  --toggle-pink: #161315;
   --header-alternate: rgb(37 65 216 / 70%);
   --white: #ffffff;
   --lavender: #eceffa;
@@ -73,7 +73,9 @@ button {
 a {
   color: inherit;
   text-decoration: none;
-  letter-spacing: 1px;}
+ }
+
+
 
 img,
 video {
@@ -134,8 +136,36 @@ a:focus-visible,
   display: flex;
   justify-content: flex-end;
   gap: 48px;
-  flex-wrap: wrap
+  flex-wrap: wrap;
+
 }
+/* =========================================== */
+/* GNB 텍스트 롤링 */
+.rolling {
+    display: inline-block;
+    height: 1.4em;
+    line-height: 1.4em;
+    overflow: hidden;
+}
+
+.rolling span {
+    display: block;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.rolling span::after {
+    content: attr(data-text);
+    display: block;
+    color: inherit;
+}
+
+.rolling:hover span {
+    transform: translateY(-50%);
+    color:#fff;
+}
+/* =========================================== */
+
 
 .hero {
   position: relative;
@@ -361,6 +391,10 @@ a:focus-visible,
   transform: translateX(-50%)
 }
 
+.artwork__slide img {
+  object-position: center 0%;
+}
+
 .artwork__slide[data-position='-2'] {
   left: 13.2%;
   top: 48px;
@@ -482,7 +516,7 @@ a:focus-visible,
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: start;
-  gap: 60px 48px;
+  gap: 143px 48px;
   padding: 15px 0 50px
 }
 
@@ -504,8 +538,12 @@ a:focus-visible,
   aspect-ratio: 3/2
 }
 
-.reels__item:nth-child(even) {
+.reels__item:nth-child(2) {
   margin-top: 280px;
+  justify-self: end
+}
+.reels__item:nth-child(4) {
+  margin-top: 150px;
   justify-self: end
 }
 
@@ -1116,8 +1154,14 @@ body.is-modal-open {
 
 /* 임시 콘텐츠 번호: 실제 이미지로 교체할 때 해당 span을 삭제하세요. */
 .artwork__placeholder {
-  font-size: 16px;
-  color: #555
+   position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1;
+  font-size: 22px;
+  font-weight: 500;
+  color: #fff;
+  pointer-events: none;
 }
 
 /* 12. 임시 TOP 버튼: 메인 구간을 지나면 표시 */
@@ -1293,7 +1337,8 @@ a:focus-visible,
   margin-inline: auto;
   color: var(--nav-blue);
   font-size: 16px;
-   line-height: 1.65;
+  line-height: 1.65;
+
 }
 
 .hero {
@@ -1870,7 +1915,7 @@ body {
   width: min(100%, var(--hero-native-width));
   height: auto;
   max-height: none;
-  aspect-ratio: auto;
+  aspect-ratio:  16 / 9;
   object-fit: contain;
 }
 
@@ -1892,9 +1937,16 @@ body {
     padding: 0 20px;
   }
 }
+
 /* 17. 헤더 테마 토글: 레이아웃/기존 인터랙션과 독립적인 컬러 변경 */
-html { scroll-behavior: smooth; }
-.site-header { padding-right: 100px; }
+html {
+  scroll-behavior: smooth;
+}
+
+.site-header {
+  padding-right: 100px;
+}
+
 .theme-toggle {
   position: absolute;
   right: 24px;
@@ -1907,6 +1959,7 @@ html { scroll-behavior: smooth; }
   background: transparent;
   cursor: pointer;
 }
+
 .theme-toggle::before {
   content: '';
   position: absolute;
@@ -1917,6 +1970,7 @@ html { scroll-behavior: smooth; }
   border-radius: 999px;
   background: var(--brand-blue);
 }
+
 .theme-toggle::after {
   content: '';
   position: absolute;
@@ -1927,40 +1981,425 @@ html { scroll-behavior: smooth; }
   border-radius: 50%;
   background: var(--brand-pink);
 }
-.theme-toggle[aria-checked=true]::before { background: var(--toggle-pink); }
-.theme-toggle[aria-checked=true]::after { left: 29px; background: var(--brand-blue); }
+
+.theme-toggle[aria-checked=true]::before {
+  background: var(--toggle-pink);
+}
+
+.theme-toggle[aria-checked=true]::after {
+  left: 29px;
+  background: var(--brand-blue);
+}
 
 /* 시안2: 동일한 폰트/크기/간격, 색상만 교체 */
-:root[data-theme=alternate] .site-header { background: var(--header-alternate); }
-:root[data-theme=alternate] .site-nav { color: var(--toggle-pink); }
+:root[data-theme=alternate] .site-header {
+  background: var(--header-alternate);
+        
+}
+
+:root[data-theme=alternate] .site-nav {
+  color: var(--toggle-pink);
+}
+
 :root[data-theme=alternate] .about,
-:root[data-theme=alternate] .branding--2 { background: var(--brand-blue); }
+:root[data-theme=alternate] .branding--2 {
+  background: var(--brand-blue);
+}
+
 :root[data-theme=alternate] .about__copy h1,
 :root[data-theme=alternate] .about__journey h2,
 :root[data-theme=alternate] .branding--1 .branding__subtitle,
-:root[data-theme=alternate] .branding--2 > .inner > h2,
+:root[data-theme=alternate] .branding--2>.inner>h2,
 :root[data-theme=alternate] .reels h2,
-:root[data-theme=alternate] .resume h2 { color: var(--brand-pink); }
-:root[data-theme=alternate] .branding--1 > .inner > h2,
-:root[data-theme=alternate] .reels__scroll { color: var(--brand-blue); }
-:root[data-theme=alternate] .branding--2 .branding__heading p { color: var(--white); }
-:root[data-theme=alternate] .artwork { background: var(--brand-pink); }
-:root[data-theme=alternate] .artwork__dots button[aria-current=true] { box-shadow: inset 0 0 0 4px var(--brand-pink); }
+:root[data-theme=alternate] .resume h2 {
+  color: var(--brand-pink);
+}
+
+:root[data-theme=alternate] .branding--1>.inner>h2,
+:root[data-theme=alternate] .reels__scroll {
+  color: var(--brand-blue);
+}
+
+:root[data-theme=alternate] .branding--2 .branding__heading p {
+  color: var(--white);
+}
+
+:root[data-theme=alternate] .artwork {
+  background: var(--brand-pink);
+}
+
+:root[data-theme=alternate] .artwork__dots button[aria-current=true] {
+  box-shadow: inset 0 0 0 4px var(--brand-pink);
+}
+
 :root[data-theme=alternate] .resume__timeline::before,
 :root[data-theme=alternate] .resume__item::before,
-:root[data-theme=alternate] .resume__dot { background: var(--brand-blue); }
-:root[data-theme=alternate] .resume__dot { border-color: var(--brand-blue); }
-:root[data-theme=alternate] .resume__item:hover .resume__dot,
-:root[data-theme=alternate] .resume__item:focus-visible .resume__dot { background: var(--white); }
-:root[data-theme=alternate] .contact { background: linear-gradient(to right, var(--footer-pink) 50%, var(--brand-blue) 50%); color: var(--footer-pink); }
-:root[data-theme=alternate] .contact__grid > div:first-child h2 { color: var(--brand-blue); }
-:root[data-theme=alternate] .contact__grid > div:first-child p { color: var(--white); }
-:root[data-theme=alternate] .contact__grid > div:last-child::before { color: var(--footer-pink); border-color: var(--footer-pink); }
-@media(max-width:600px) {
-  .site-header { padding-right: 76px; }
-  .theme-toggle { right: 10px; }
-  :root[data-theme=alternate] .artwork__dots button[aria-current=true] { box-shadow: inset 0 0 0 3px var(--brand-pink); }
-  :root[data-theme=alternate] .contact { background: var(--footer-pink); }
-  :root[data-theme=alternate] .contact__grid > div:last-child { background: var(--brand-blue); box-shadow: 0 0 0 100vmax var(--brand-blue); }
+:root[data-theme=alternate] .resume__dot {
+  background: var(--brand-blue);
 }
-@media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+
+:root[data-theme=alternate] .resume__dot {
+  border-color: var(--brand-blue);
+}
+
+:root[data-theme=alternate] .resume__item:hover .resume__dot,
+:root[data-theme=alternate] .resume__item:focus-visible .resume__dot {
+  background: var(--white);
+}
+
+:root[data-theme=alternate] .contact {
+  background: linear-gradient(to right, var(--footer-pink) 50%, var(--brand-blue) 50%);
+  color: var(--footer-pink);
+}
+
+:root[data-theme=alternate] .contact__grid>div:first-child h2 {
+  color: var(--brand-blue);
+}
+
+:root[data-theme=alternate] .contact__grid>div:first-child p {
+  color: var(--white);
+}
+
+:root[data-theme=alternate] .contact__grid>div:last-child::before {
+  color: var(--footer-pink);
+  border-color: var(--footer-pink);
+}
+
+@media(max-width:600px) {
+  .site-header {
+    padding-right: 76px;
+  }
+
+  .theme-toggle {
+    right: 10px;
+  }
+
+  :root[data-theme=alternate] .artwork__dots button[aria-current=true] {
+    box-shadow: inset 0 0 0 3px var(--brand-pink);
+  }
+
+  :root[data-theme=alternate] .contact {
+    background: var(--footer-pink);
+  }
+
+  :root[data-theme=alternate] .contact__grid>div:last-child {
+    background: var(--brand-blue);
+    box-shadow: 0 0 0 100vmax var(--brand-blue);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* 시안2 전용 고양이 TOP 버튼 */
+:root[data-theme=alternate] .back-to-top {
+    width: 66px;
+    height: 66px;
+    border: none;
+    border-radius: 0;
+    background: transparent url('../images/paw.png') center / contain no-repeat;
+    font-size: 0;
+    padding: 0;
+    /* transition: none; */
+}
+
+/* 고양이 발바닥 호버 */
+:root[data-theme=alternate] .back-to-top:hover {
+    background-image: url('../images/paw_hover.png');
+    transition: all 0.5s;
+}
+
+/* 클릭할 때 살짝 눌리는 효과 */
+:root[data-theme=alternate] .back-to-top:active {
+    scale: 0.93;
+    /* transition: all 0.5s; */
+}
+
+/* 시안1 TOP 버튼 - 호버 전 */
+:root:not([data-theme=alternate]) .back-to-top {
+    width: 66px;
+    height: 66px;
+    background: transparent url('../images/top.png') center / contain no-repeat;
+    border: none;
+    border-radius: 0;
+    font-size: 0;
+    padding: 0;
+    transition: none;
+    /* transition: all 0.5s; */
+}
+
+/* 시안1 TOP 버튼 - 호버 후 */
+:root:not([data-theme=alternate]) .back-to-top:hover {
+    background: transparent url('../images/top-hover.png') center / contain no-repeat;
+    transition: all 0.5s;
+}
+
+.back-to-top::after {
+    content: "TOP";
+    position: absolute;
+    top: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Anton', sans-serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #E40265;
+    transition: color 0.2s ease;
+    transition: all 0.3s;
+}
+
+.back-to-top:hover::after {
+    transform:translate(-50%, -10px);
+    transition: all 0.3s;
+}
+
+/* 시안1, 2 모바일 TOP 버튼 공통 */
+@media (max-width: 600px) {
+    :root:not([data-theme=alternate]) .back-to-top,
+    :root[data-theme=alternate] .back-to-top {
+        width: 50px;
+        height: 50px;
+    }
+
+    .back-to-top::after {
+        font-size: 12px;
+    }
+}
+
+
+/* 커스텀 마우스 커서 */
+@media (min-width: 1201px) and (hover: hover) and (pointer: fine) {
+
+    :root {
+        --cursor-color: #2541D8;
+        --cursor-point: #D9488B;
+    }
+    :root[data-theme="alternate"] {
+    --cursor-color: #D9488B;
+    --cursor-point: #2541D8;
+}
+
+     html.custom-cursor-active,
+    html.custom-cursor-active * {
+        cursor: none !important;
+    }
+
+    .custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 22px;
+        height: 24px;
+        pointer-events: none;
+        z-index: 999999;
+        visibility: hidden;
+        overflow: visible;
+        filter: drop-shadow(1px 0 0 #fff)
+        drop-shadow(-1px 0 0 #fff)
+        drop-shadow(0 1px 0 #fff)
+        drop-shadow(0 -1px 0 #fff);
+    }
+
+    .custom-cursor.is-visible {
+        visibility: visible;
+    }
+
+    .custom-cursor path {
+        fill: transparent;
+        stroke: var(--cursor-color);
+        stroke-width: 29;
+        transition: fill 0.15s ease;
+    }
+
+    .custom-cursor.is-hover path {
+        fill: var(--cursor-color);
+    }
+
+    .custom-cursor circle {
+        fill: var(--cursor-point);
+    }
+
+    .cursor-spark {
+        position: fixed;
+        width: 1.5px;
+        height: 5px;
+        background: var(--cursor-point);
+        pointer-events: none;
+        z-index: 999999;
+        animation: cursor-pop 0.32s ease-out forwards;
+    }
+
+    @keyframes cursor-pop {
+        from {
+            opacity: 1;
+            transform: translate(-50%, -50%)
+                       rotate(var(--angle));
+        }
+
+        to {
+            opacity: 0;
+            transform: translate(-50%, -50%)
+                       translate(var(--dx), var(--dy))
+                       rotate(var(--angle));
+        }
+    }
+}
+/* 18. Reels: 사진 썸네일 + 호버 재생 표시. 팝업은 기존 main.js 사용 */
+.reels__thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+  transform: scale(1);
+  transform-origin: center;
+}
+
+/* 가로·세로 모두 고정된 버튼 안에서 이미지만 확대 */
+.reels__item:hover .reels__thumbnail,
+.reels__item:focus-visible .reels__thumbnail {
+  transform: scale(1.01);
+}
+.reels__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 4vw, 60px);
+  aspect-ratio: 1;
+  padding-left: 3px;
+  /* border: 1px solid #fff; */
+  border-radius: 50%;
+  background: rgba(253, 253, 253, 0.55);
+  color: #333333;
+  font-size: clamp(14px, 2vw, 24px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+}
+
+.reels__item {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  isolation: isolate;
+}
+
+
+
+/* 어두워지는 효과는 오버레이로 처리: 기본 상태에서 검은 배경이 비치지 않음 */
+.reels__item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 40%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.reels__item:hover::after,
+.reels__item:focus-visible::after { opacity: 1; }
+.reels__play { z-index: 2; }
+.reels__item:hover .reels__play,
+.reels__item:focus-visible .reels__play { opacity: 1; }
+.reels__item:nth-child(6) { margin-top: 150px; justify-self: end; }
+@media (max-width: 1200px) {
+  .reels__item:nth-child(6) { margin-top: 180px; }
+}
+@media (max-width: 600px) {
+  .reels__item:nth-child(6) { margin-top: 75px; }
+}
+/* 터치 화면에서는 호버 없이도 재생 가능한 아이템임을 표시 */
+@media (hover: none) { .reels__play { opacity: 1; } }
+
+/* 19. 릴스 간격: 각 열을 독립적으로 쌓아 이전 행 높이 때문에 생기는 빈 공간 제거 */
+.reels__gallery {
+  --reels-row-gap: 143px;
+  --reels-column-gap: 64px;
+  --reels-right-offset: 100px;
+  gap: var(--reels-column-gap);
+}
+.reels__column { display: flex; flex-direction: column; gap: var(--reels-row-gap); min-width: 0; }
+.reels__column--right { padding-top: var(--reels-right-offset); align-items: flex-end; }
+/* 기존 nth-child 여백을 초기화: 5~7번도 1~4번과 동일한 세로 간격 사용 */
+.reels__column > .reels__item { margin-top: 0; aspect-ratio: var(--reels-image-ratio); flex-shrink: 0; position: relative; }
+/* 프레임은 HTML의 --reels-image-ratio로 고정. 이미지는 레이아웃에서 분리해 내부에서만 확대. */
+/* 확대 전환 중 경계 픽셀 틈을 막도록 사진만 사방 1px 여유 있게 배치 */
+.reels__column .reels__thumbnail {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  max-width: none;
+  object-fit: cover;
+}
+.reels__column > .reels__item {
+  contain: paint;
+  clip-path: inset(0);
+}
+@media (max-width: 1200px) {
+  .reels__gallery { --reels-row-gap: 90px; --reels-column-gap: 36px; --reels-right-offset: 60px; }
+}
+@media (max-width: 600px) {
+  .reels__gallery { --reels-row-gap: 52px; --reels-column-gap: 24px; --reels-right-offset: 32px; }
+}
+
+/* 참고 이미지처럼 세로형은 가로형 너비의 약 2/3, 좌우 바깥쪽 정렬 */
+.reels__column > .reels__item--portrait { width: 67%; }
+
+/* 가로·세로 공통: 이미지가 호버 판정 영역을 바꾸지 않도록 고정 */
+.reels__item { overflow: hidden; }
+.reels__item .reels__thumbnail { pointer-events: none; }
+
+/* 20. 릴스 규격: PC 세로 400×600 / 가로 600×400, 좁은 화면은 같은 비율로 축소 */
+.reels__column > .reels__item--portrait { width: min(400px, 66.6667%); aspect-ratio: 2 / 3; }
+.reels__column > .reels__item--landscape { width: min(600px, 100%); aspect-ratio: 3 / 2; }
+/* PC: 왼쪽은 기존 이너의 34% 유지, 오른쪽은 이너 밖으로 확장 허용 */
+@media (min-width: 1201px) {
+  .reels__grid { grid-template-columns: 34% 1056px; }
+  /* 600px 열의 빈 200px을 공유: 실제 사진 가장자리 간격은 56px */
+  .reels__gallery { grid-template-columns: 400px 600px; --reels-column-gap: 56px; --reels-right-offset: 290px; }
+  .reels__column { width: 600px; }
+  .reels__column--right { gap: 120px; }
+  .reels__column > .reels__item--portrait { width: 400px; }
+  .reels__column > .reels__item--landscape { width: 600px; }
+}
+/* 세로 영상은 화면 높이에 맞춰 좁은 팝업으로 표시. 원본 영상은 자르지 않음 */
+.media-dialog--portrait {
+  width: min(440px, 92vw, calc(70dvh * var(--popup-video-ratio, 0.5625) + 50px));
+}
+.media-dialog--portrait .media-dialog__body video {
+  width: 100%;
+  height: auto;
+  max-height: 70dvh;
+  object-fit: contain;
+}
+.media-dialog--portrait .media-dialog__header { gap: 8px; }
+.media-dialog--portrait .media-dialog__header h2 { font-size: 16px; overflow-wrap: anywhere; }
+.media-dialog--portrait .media-dialog__header button { flex-shrink: 0; }
+
+
+/* PC에서 왼쪽 열의 두 번째 썸네일만 조절 */
+@media (min-width: 1201px) {
+  .reels__column--right > .reels__item:nth-child(2) {
+    margin-top: 30px;
+  }
+
+  .reels__column--left > .reels__item:nth-child(3) {
+    margin-top: -90px;
+  }
+  .reels__column--right > .reels__item:nth-child(3) {
+    margin-top: -70px;
+  }
+    .reels__column--right > .reels__item:nth-child(4) {
+    margin-top: -68px;
+  }
+}
