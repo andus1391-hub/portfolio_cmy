@@ -205,6 +205,84 @@ dialog.addEventListener('keydown', event => {
   if (selector) { event.preventDefault(); dialogBody.querySelector(selector)?.click(); }
 });
 
+// 포스터 전체를 화면 안에 맞춰 표시: 내부 스크롤 없이 950×700 비율 유지.
+function fitPosterDialog() {
+  const viewport = window.visualViewport;
+  const width = viewport?.width || window.innerWidth;
+  const height = viewport?.height || window.innerHeight;
+  if (!dialog.open || !dialog.matches('.media-dialog--poster, .media-dialog--cardnews')) return;
+  // transform 적용 전 레이아웃 치수로 계산해 축소가 누적되지 않도록 합니다.
+  const contentWidth = dialog.offsetWidth;
+  const contentHeight = Math.max(dialog.offsetHeight, dialog.scrollHeight);
+  const scale = Math.min(1, Math.max(1, width - 32) / contentWidth, Math.max(1, height - 32) / contentHeight);
+  dialog.style.setProperty('--poster-scale', scale);
+}
+window.addEventListener('resize', fitPosterDialog);
+window.visualViewport?.addEventListener('resize', fitPosterDialog);
+
+
+// 주제별 카드뉴스: 버튼, 썸네일, 키보드, 마우스/터치 드래그. 자동 넘김 없음.
+function renderCardNews(trigger) {
+  const template = document.getElementById(trigger.dataset.cardnews);
+  if (!(template instanceof HTMLTemplateElement)) return;
+  dialogBody.append(template.content.cloneNode(true));
+  const root = dialogBody.querySelector('.cardnews-detail');
+  const viewport = root.querySelector('.cardnews__viewport');
+  const track = root.querySelector('.cardnews__track');
+  const allImages = [...track.querySelectorAll('img')];
+  allImages.slice(6).forEach(image => image.remove());
+  const images = allImages.slice(0, 6);
+  const thumbs = root.querySelector('.cardnews__thumbs');
+  const prev = root.querySelector('[data-cardnews-prev]');
+  const next = root.querySelector('[data-cardnews-next]');
+  let index = 0, gesture = null;
+  const buttons = images.map((image, i) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.setAttribute('aria-label', (i + 1) + '번 카드뉴스 보기');
+    const thumbnail = image.cloneNode(); thumbnail.alt = ''; button.append(thumbnail);
+    button.addEventListener('click', () => show(i)); thumbs.append(button); return button;
+  });
+  thumbs.style.setProperty('--cardnews-count', Math.max(1, images.length));
+  function show(target) {
+    index = Math.max(0, Math.min(images.length - 1, target));
+    track.style.transform = 'translateX(' + (-index * 100) + '%)';
+    root.querySelector('.cardnews__counter').textContent = images.length ? (index + 1) + '/' + images.length : '0/0';
+    prev.disabled = index <= 0; next.disabled = index >= images.length - 1;
+    images.forEach((image, i) => image.setAttribute('aria-hidden', String(i !== index)));
+    buttons.forEach((button, i) => button.setAttribute('aria-current', String(i === index)));
+  }
+  prev.addEventListener('click', () => show(index - 1));
+  next.addEventListener('click', () => show(index + 1));
+  root.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault(); show(index + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  viewport.addEventListener('dragstart', event => event.preventDefault());
+  viewport.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || images.length < 2) return;
+    gesture = { id: event.pointerId, x: event.clientX, dx: 0 };
+    viewport.setPointerCapture(event.pointerId); viewport.classList.add('is-dragging');
+  });
+  viewport.addEventListener('pointermove', event => {
+    if (!gesture || gesture.id !== event.pointerId) return;
+    const scale = viewport.getBoundingClientRect().width / viewport.offsetWidth;
+    gesture.dx = (event.clientX - gesture.x) / scale;
+    const dx = Math.max(-480, Math.min(480, gesture.dx));
+    const resisted = (index === 0 && dx > 0) || (index === images.length - 1 && dx < 0) ? dx * .2 : dx;
+    track.style.transform = 'translateX(calc(' + (-index * 100) + '% + ' + resisted + 'px))';
+  });
+  function finish(event) {
+    if (!gesture || gesture.id !== event.pointerId) return;
+    const dx = gesture.dx; gesture = null; viewport.classList.remove('is-dragging');
+    if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
+    show(index + (event.type === 'pointerup' && Math.abs(dx) > 40 ? (dx < 0 ? 1 : -1) : 0));
+  }
+  viewport.addEventListener('pointerup', finish);
+  viewport.addEventListener('pointercancel', finish);
+  viewport.addEventListener('lostpointercapture', finish);
+  show(0);
+}
+
 document.querySelectorAll('[data-action]').forEach(trigger => {
   const clickArea = trigger.closest('.project-card') || trigger;
   clickArea.addEventListener('click', () => {
@@ -222,13 +300,24 @@ document.querySelectorAll('[data-action]').forEach(trigger => {
     }
     dialog.classList.toggle('media-dialog--portrait', trigger.classList.contains('reels__item--portrait'));
     dialog.style.removeProperty('--popup-video-ratio');
+    const isCardNews = trigger.dataset.kind === 'cardnews';
+    dialog.classList.toggle('media-dialog--cardnews', isCardNews);
+    const isPoster = trigger.dataset.kind === 'poster';
+    dialog.classList.toggle('media-dialog--poster', isPoster);
+    if (isPoster) fitPosterDialog();
+    dialog.querySelector('[data-dialog-close]').textContent = (isPoster || isCardNews) ? 'close x' : '닫기 ×';
     returnFocus = trigger;
     playingBeforeDialog = [...document.querySelectorAll('video')].filter(video => !video.paused);
     playingBeforeDialog.forEach(video => video.pause());
     dialog.querySelector('#dialog-title').textContent = trigger.dataset.title || '작품 보기';
     dialogBody.replaceChildren();
     const src = trigger.dataset.src || trigger.dataset.video;
-    if (trigger.dataset.kind === 'gallery') {
+    if (isCardNews) {
+      renderCardNews(trigger);
+    } else if (isPoster) {
+      const template = document.getElementById(trigger.dataset.poster);
+      if (template instanceof HTMLTemplateElement) dialogBody.append(template.content.cloneNode(true));
+    } else if (trigger.dataset.kind === 'gallery') {
       renderImageGallery(trigger);
     } else if (!src) {
       const message = document.createElement('p'); message.textContent = '콘텐츠 준비 중입니다.'; dialogBody.append(message);
@@ -248,6 +337,11 @@ document.querySelectorAll('[data-action]').forEach(trigger => {
       const image = document.createElement('img'); image.src = src; image.alt = trigger.dataset.title || '작품'; dialogBody.append(image);
     }
     dialog.showModal(); document.body.classList.add('is-modal-open');
+    if (isPoster || isCardNews) {
+      fitPosterDialog();
+      dialogBody.querySelectorAll('img').forEach(image => image.addEventListener('load', fitPosterDialog, { once: true }));
+      document.fonts?.ready.then(fitPosterDialog);
+    }
   });
 });
 dialog.querySelector('[data-dialog-close]').addEventListener('click', () => dialog.close());
