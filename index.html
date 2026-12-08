@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Choi MooYeon 디자이너 포트폴리오">
   <title>Portfolio</title>
-  <link rel="stylesheet" href="css/styles.css?v=cardnews-popup">
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=reels-eight">
+  <script src="js/main.js?v=mobile-swipe-capture-fix" defer></script>
   <script src="js/theme.js" defer></script>
 </head>
 
@@ -352,6 +352,16 @@
                 alt="SUNGLASSES" loading="lazy">
               <span class="reels__play" aria-hidden="true">▶</span>
             </button>
+            <!-- 영상 8 (가로형): 아래 img src를 썸네일 경로로 교체하세요.
+                 data-src="images/영상파일.mp4"에 영상 경로, data-title에 제목을 입력하세요.
+                 빈 data-src는 팝업에 준비 중 안내를 표시합니다. -->
+            <button style="--reels-image-ratio: 1920 / 1080;" type="button" class="reels__item reels__item--landscape"
+              data-action="popup" data-kind="video" data-src="" data-title="tom_ford"
+              aria-label="영상 8 팝업 열기">
+              <img width="600" height="400" class="reels__thumbnail" src="/images/thumb_tom_ford.png"
+                alt="새 가로 영상 썸네일 준비 중" loading="lazy">
+              <span class="reels__play" aria-hidden="true">▶</span>
+            </button>
           </div>
           <div class="reels__column reels__column--right">
             <!-- 영상 2: 사진 img src / 영상 data-src -->
@@ -386,6 +396,10 @@
                 loading="lazy">
               <span class="reels__play" aria-hidden="true">▶</span>
             </button>
+            
+            
+
+
           </div>
         </div>
       </div>
@@ -537,20 +551,21 @@
     <div class="poster-detail__copy">
       <!-- 작품 제목과 부제 -->
       <h3>MARSHALL</h3>
-      <p class="poster-detail__subtitle">포스터 부제를 입력하세요.</p>
+      <p class="poster-detail__subtitle">Marshall Wireless Headphones Poster</p>
       <section class="poster-detail__section">
         <h4>DESIGN CONCEPT</h4>
         <!-- 설명은 p 단위로 추가할 수 있습니다. -->
-        <p>디자인 콘셉트 설명을 입력하세요.</p>
-        <p>제작 의도, 색상과 표현 방식 등을 추가하세요.</p>
+        <p>마샬의 브랜드 아이덴티티와 음악적 감성을 담아낸 제품 포스터.</p>
+        <p>빈티지한 스트리트 이미지와 볼드한 타이포그래피를 활용해 자유롭고 개성 있는 분위기를 연출</p>
+        <p>사운드의 파동을 연상시키는 원형 그래픽과 모션 효과를 통해 음악의 역동성과 몰입감을 시각적으로 표현</p>
       </section>
       <section class="poster-detail__section">
         <h4>PROJECT INFO</h4>
         <!-- dd 안의 내용을 작품 정보로 변경하세요. -->
         <dl class="poster-detail__info">
-          <div><dt>Category</dt><dd>Poster Design</dd></div>
-          <div><dt>Tools</dt><dd>사용 도구 입력</dd></div>
-          <div><dt>Year</dt><dd>제작 연도 입력</dd></div>
+          <div><dt>Category</dt><dd>Motion Poster Design</dd></div>
+          <div><dt>Tools</dt><dd>Photoshop, After Effects</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
         </dl>
       </section>
     </div>
@@ -564,21 +579,22 @@
     <img class="poster-detail__image" src="images/poster3.jpg" alt="SPARKLING WATER 포스터" width="420" height="560">
     <div class="poster-detail__copy">
       <!-- 작품 제목과 부제 -->
-      <h3>SPARKLING WATER</h3>
-      <p class="poster-detail__subtitle">포스터 부제를 입력하세요.</p>
+      <h3>THE VICTORIA</h3>
+      <p class="poster-detail__subtitle">Sparkling Water Advertising Poster</p>
       <section class="poster-detail__section">
         <h4>DESIGN CONCEPT</h4>
         <!-- 설명은 p 단위로 추가할 수 있습니다. -->
-        <p>디자인 콘셉트 설명을 입력하세요.</p>
-        <p>제작 의도, 색상과 표현 방식 등을 추가하세요.</p>
+        <p>탄산수 특유의 청량감과 짜릿함을 시각화한 제품 광고 포스터</p>
+        <p>브랜드의 시그니처 컬러인 블루를 중심으로 투명한 기포와 물방울을 활용해 시원하고 생동감 있는 분위기를 연출</p>
+        <p>역동적인 타이포그래피와 입체적인 제품 배치를 통해 탄산의 에너지와 제품의 특징을 강조.</p>
       </section>
       <section class="poster-detail__section">
         <h4>PROJECT INFO</h4>
         <!-- dd 안의 내용을 작품 정보로 변경하세요. -->
         <dl class="poster-detail__info">
           <div><dt>Category</dt><dd>Poster Design</dd></div>
-          <div><dt>Tools</dt><dd>사용 도구 입력</dd></div>
-          <div><dt>Year</dt><dd>제작 연도 입력</dd></div>
+          <div><dt>Tools</dt><dd>Photoshop</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
         </dl>
       </section>
     </div>
@@ -610,7 +626,7 @@
       <p class="cardnews__subtitle">Brand Marketing Card News</p>
       <section><h4>DESIGN CONCEPT</h4>
         <p>존박과 맥도날드의 광고 협업 사례를 스토리텔링 형식으로 풀어낸 카드뉴스.</p>
-        <p>브랜드의 시그니처 컬러인 레드와 옐로우를 활용하고, 거친 종이 질감과 콜라주, 볼드한 타이포그래피로 힙하고 위트 있는 분위기를 연출.</p>
+        <p>브랜드의 시그니처 컬러인 레드와 옐로우를 활용하고 거친 종이 질감과 콜라주, 볼드한 타이포그래피로 힙하고 위트 있는 분위기를 연출.</p>
         <p>광고의 탄생 배경과 마케팅 전략을 자연스럽게 연결해 콘텐츠의 흥미와 전달력을 높임.</p>
       </section>
       <section><h4>PROJECT INFO</h4><dl>
@@ -644,19 +660,19 @@
     </div>
     <div class="cardnews__copy">
       <!-- 제목, 부제, 설명, 정보, 키워드를 이곳에서 수정하세요. -->
-      <h3>PLAY LIST</h3>
-      <p class="cardnews__subtitle">카드뉴스 부제를 입력하세요.</p>
+      <h3>TURN UP YOUR PULSE</h3>
+      <p class="cardnews__subtitle">Workout Playlist Card News</p>
       <section><h4>DESIGN CONCEPT</h4>
-        <p>카드뉴스의 디자인 콘셉트를 입력하세요.</p>
-        <p>사용한 색상, 이미지 및 표현 방식을 입력하세요.</p>
-        <p>추가 설명을 입력하세요.</p>
+        <p>운동 단계별로 어울리는 음악을 큐레이션한 매거진 스타일의 카드뉴스.</p>
+        <p>강렬한 네온 핑크와 블랙의 컬러 대비, 볼드한 타이포그래피,<br> 스포츠 이미지를 활용해 역동적이고 트렌디한 분위기를 연출</p>
+        <p>워밍업부터 러닝, 근력 운동, 쿨다운까지 이어지는 구성을 잡지 형식의 편집 디자인으로 풀어내어 콘텐츠의 통일성과 몰입감을 높임</p>
       </section>
       <section><h4>PROJECT INFO</h4><dl>
         <div><dt>Category</dt><dd>Card News Design</dd></div>
-        <div><dt>Tools</dt><dd>사용 도구 입력</dd></div>
-        <div><dt>Year</dt><dd>제작 연도 입력</dd></div>
+        <div><dt>Tools</dt><dd>Photoshop</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
       </dl></section>
-      <section class="cardnews__keywords"><h4>KEY WORDS</h4><p>키워드를 입력하세요.</p></section>
+      <section class="cardnews__keywords"><h4>KEY WORDS</h4><p>Editorial Design · Music Curation · Sports Lifestyle</p></section>
     </div>
   </article>
 </template>
@@ -681,19 +697,19 @@
     </div>
     <div class="cardnews__copy">
       <!-- 제목, 부제, 설명, 정보, 키워드를 이곳에서 수정하세요. -->
-      <h3>TRAVEL PICKS</h3>
-      <p class="cardnews__subtitle">카드뉴스 부제를 입력하세요.</p>
-      <section><h4>DESIGN CONCEPT</h4>
+      <h3>READY TO FLY SOLO?</h3>
+      <p class="cardnews__subtitle">Solo Travel Recommendation Card News</p>
+      <section><h4>혼자 떠나는 여행을 주제로 도시별 여행지를 소개하는 카드뉴스.</h4>
         <p>카드뉴스의 디자인 콘셉트를 입력하세요.</p>
-        <p>사용한 색상, 이미지 및 표현 방식을 입력하세요.</p>
-        <p>추가 설명을 입력하세요.</p>
+        <p>각 도시의 랜드마크와 풍경을 콜라주 형식으로 구성하고 부드러운 <br> 컬러와 여백을 활용해 감각적인 여행 매거진 분위기를 연출</p>
+        <p>도시별 특색을 살린 컬러와 통일된 레이아웃을 통해 <br> 시리즈의 일관성을 유지하고 혼자 떠나는 여행에 대한 설렘과 기대감을 전달</p>
       </section>
       <section><h4>PROJECT INFO</h4><dl>
         <div><dt>Category</dt><dd>Card News Design</dd></div>
-        <div><dt>Tools</dt><dd>사용 도구 입력</dd></div>
-        <div><dt>Year</dt><dd>제작 연도 입력</dd></div>
+        <div><dt>Tools</dt><dd>Illustrator</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
       </dl></section>
-      <section class="cardnews__keywords"><h4>KEY WORDS</h4><p>키워드를 입력하세요.</p></section>
+      <section class="cardnews__keywords"><h4>KEY WORDS</h4><p>Travel Curation · Digital Collage · Editorial Design</p></section>
     </div>
   </article>
 </template>
