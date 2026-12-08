@@ -65,7 +65,10 @@ function enableHorizontalDrag(surface, { nativeTouch = false, start, move, end }
   window.addEventListener('pointerup', event => finish(event));
   window.addEventListener('pointercancel', event => finish(event, true));
   window.addEventListener('blur', event => finish(event, true));
-  surface.addEventListener('lostpointercapture', event => finish(event, true));
+  // 자식 썸네일의 implicit capture가 stage로 이동할 때 발생하는 이벤트는 무시합니다.
+  surface.addEventListener('lostpointercapture', event => {
+    if (event.target === surface) finish(event, true);
+  });
   surface.addEventListener('click', event => {
     if (event.detail !== 0 && performance.now() < suppressClickUntil) {
       event.preventDefault();
@@ -109,6 +112,7 @@ document.querySelectorAll('.branding').forEach(section => {
   const next = section.querySelector('[data-art-next]');
   const status = section.querySelector('[data-art-status]');
   if (!slides.length) { prev.disabled = next.disabled = true; return; }
+  const artworkMobile = window.matchMedia('(max-width: 600px)');
   let activeIndex = 0;
   dots.replaceChildren();
   const dotButtons = slides.map((slide, index) => {
@@ -129,6 +133,8 @@ document.querySelectorAll('.branding').forEach(section => {
       slide.dataset.position = String(offset);
       slide.classList.toggle('is-active', offset === 0);
       slide.setAttribute('aria-current', String(offset === 0));
+      slide.tabIndex = artworkMobile.matches && offset !== 0 ? -1 : 0;
+      slide.setAttribute('aria-hidden', String(artworkMobile.matches && offset !== 0));
       dotButtons[slideIndex].setAttribute('aria-current', String(offset === 0));
     });
     status.textContent = `${activeIndex + 1} / ${slides.length}`;
@@ -211,6 +217,11 @@ function fitPosterDialog() {
   const width = viewport?.width || window.innerWidth;
   const height = viewport?.height || window.innerHeight;
   if (!dialog.open || !dialog.matches('.media-dialog--poster, .media-dialog--cardnews')) return;
+  // 반응형 카드뉴스는 글자를 축소하지 않고 팝업 내부 세로 스크롤로 읽습니다.
+  if (dialog.matches('.media-dialog--cardnews, .media-dialog--poster') && window.matchMedia('(max-width: 600px)').matches) {
+    dialog.style.setProperty('--poster-scale', 1);
+    return;
+  }
   // transform 적용 전 레이아웃 치수로 계산해 축소가 누적되지 않도록 합니다.
   const contentWidth = dialog.offsetWidth;
   const contentHeight = Math.max(dialog.offsetHeight, dialog.scrollHeight);
@@ -267,7 +278,8 @@ function renderCardNews(trigger) {
     if (!gesture || gesture.id !== event.pointerId) return;
     const scale = viewport.getBoundingClientRect().width / viewport.offsetWidth;
     gesture.dx = (event.clientX - gesture.x) / scale;
-    const dx = Math.max(-480, Math.min(480, gesture.dx));
+    const slideWidth = viewport.offsetWidth;
+    const dx = Math.max(-slideWidth, Math.min(slideWidth, gesture.dx));
     const resisted = (index === 0 && dx > 0) || (index === images.length - 1 && dx < 0) ? dx * .2 : dx;
     track.style.transform = 'translateX(calc(' + (-index * 100) + '% + ' + resisted + 'px))';
   });
