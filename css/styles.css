@@ -2558,10 +2558,12 @@ html {
   .reels__column--right>.reels__item:nth-child(4) {
     margin-top: -68px;
   }
-    .reels__column--left>.reels__item:nth-child(4) {
+
+  .reels__column--left>.reels__item:nth-child(4) {
     margin-top: 100px;
-    }
   }
+}
+
 /* ================================= */
 /* 모바일 햄버거 메뉴 */
 /* ================================= */
@@ -3379,8 +3381,213 @@ html {
     display: none;
   }
 }
+
 /* 추가 가로 영상: 데스크톱/태블릿 간격은 기존 열의 gap을 그대로 사용합니다.
    모바일에서는 기존 7개 다음에 표시합니다. */
 @media (max-width: 600px) {
-  #section4 .reels__column--left > .reels__item:nth-child(4) { order: 8; }
+  #section4 .reels__column--left>.reels__item:nth-child(4) {
+    order: 8;
+  }
+}
+
+/* 27. Brand Redesign — 이 섹션 전용 색상/배치. 다른 섹션에는 적용하지 않습니다. */
+.brand-redesign {
+  --redesign-ink: #222222;
+  --redesign-accent: #D32678;
+  --redesign-secondary: #2541d8;
+  --redesign-white: #ffffff;
+  --redesign-paper: #fff6df;
+  padding-block: 130px;
+  background: var(--redesign-paper);
+  color: var(--redesign-ink);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+:root[data-theme="alternate"] .brand-redesign {
+  --redesign-accent: #2541D8;
+  --redesign-secondary: #D32678;
+  --redesign-paper: #FFF8E7;
+}
+
+.brand-redesign .brand-redesign__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.brand-redesign .brand-redesign__media {
+  min-width: 0;
+}
+
+.brand-redesign .brand-redesign__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.brand-redesign .brand-redesign__copy {
+  min-width: 0;
+}
+
+.brand-redesign .brand-redesign__title {
+  margin: 0 0 26px;
+  color: var(--redesign-accent);
+  font: 400 clamp(48px, 5vw, 96px)/1.15 var(--font-title);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.brand-redesign .brand-redesign__brand {
+  margin: 0 0 18px;
+  color: var(--redesign-secondary);
+  font: 400 clamp(24px, 1.8vw, 34px)/1.3 var(--font-title);
+  letter-spacing: 0;
+}
+
+.brand-redesign .brand-redesign__subtitle,
+.brand-redesign .brand-redesign__description {
+  font: 400 clamp(15px, 1.05vw, 20px)/1.6 var(--font-body);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.brand-redesign .brand-redesign__description {
+  margin-top: 16px;
+}
+
+.brand-redesign .brand-redesign__links {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  width: min(100%, 435px);
+  margin-top: 64px;
+}
+
+.brand-redesign .brand-redesign__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 66px;
+  padding: 12px 30px 12px 50px;
+  border: 2px solid var(--redesign-accent);
+  border-radius: 999px;
+  font: 600 26px/1.25 var(--font-body);
+}
+.brand-redesign__link{
+  transition: all 0.3s;
+}
+
+.brand-redesign__link:hover{
+  transform: translate(5px, -5px);
+   box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+
+}
+
+.brand-redesign .brand-redesign__link--primary {
+  background: var(--redesign-accent);
+  color: var(--redesign-white);
+}
+
+.brand-redesign .brand-redesign__link--secondary {
+  background: var(--redesign-white);
+  color: var(--redesign-ink);
+}
+
+.brand-redesign .brand-redesign__link svg {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+@media (max-width: 1200px) {
+  .brand-redesign {
+    padding-block: 75px;
+  }
+
+  .brand-redesign .brand-redesign__layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .brand-redesign .brand-redesign__title {
+    font-size: clamp(32px, 4.4vw, 52px);
+    margin-bottom: 20px;
+  }
+
+  .brand-redesign .brand-redesign__links {
+    margin-top: 32px;
+    gap: 20px;
+  }
+
+  .brand-redesign .brand-redesign__link {
+    min-height: 52px;
+    font-size: 19px;
+    padding: 10px 24px;
+  }
+
+  .brand-redesign .brand-redesign__link svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand-redesign {
+    padding-block: 28px 44px;
+  }
+
+  .brand-redesign .brand-redesign__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .brand-redesign .brand-redesign__title {
+    font-size: clamp(30px, 8.5vw, 51px);
+    margin-bottom: 18px;
+  }
+
+  .brand-redesign .brand-redesign__brand {
+    font-size: clamp(20px, 5vw, 28px);
+    margin-bottom: 16px;
+  }
+
+  .brand-redesign .brand-redesign__subtitle,
+  .brand-redesign .brand-redesign__description {
+    font-size: clamp(12px, 2.8vw, 16px);
+    line-height: 1.6;
+  }
+
+  .brand-redesign .brand-redesign__description {
+    margin-top: 12px;
+  }
+
+  .brand-redesign .brand-redesign__links {
+    flex-direction: row;
+    width: 100%;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .brand-redesign .brand-redesign__link {
+    flex: 1;
+    min-width: 0;
+    gap: 6px;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: clamp(11px, 2.8vw, 16px);
+    white-space: nowrap;
+  }
+
+  .brand-redesign .brand-redesign__link svg {
+    width: 20px;
+    height: 20px;
+  }
 }
