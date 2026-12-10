@@ -6,13 +6,19 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Choi MooYeon 디자이너 포트폴리오">
   <title>Portfolio</title>
-  <link rel="stylesheet" href="css/styles.css?v=brand-redesign">
-  <script src="js/main.js?v=mobile-swipe-capture-fix" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=mobile-logo-center">
+  <script src="js/main.js?v=reels-close" defer></script>
   <script src="js/theme.js" defer></script>
+  <!-- 파비콘 연결 -->
+  <link rel="shortcut icon" href="./images/favicon.png" type="image/x-icon">
+
 </head>
 
 <body><a class="skip-link" href="#about">본문 바로가기</a>
   <header class="site-header">
+    <a class="site-logo" href="#home" aria-label="Choi MooYeon 홈으로">
+      <img src="/images/logo.svg" alt="Choi MooYeon 로고" width="44" height="36">
+    </a>
     <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-nav">
       <span></span>
       <span></span>
@@ -36,10 +42,16 @@
         aria-label="10 years in motion 메인 영상"></video></section>
     <section class="about" id="about">
       <div class="inner about__grid">
-        <div class="about__portrait" role="img" aria-label="프로필 이미지 준비 중"></div>
+
+        <div class="about__portrait">
+          <video autoplay muted loop playsinline>
+            <source src="/images/porfile.mp4" type="video/mp4">
+          </video>
+
+        </div>
         <div class="about__copy">
           <h1>About Me.</h1>
-          <p class="about__lead">경험을 바탕으로 생각하고, 도전을 통해 성장하는 디자이너.</p>
+          <p class="about__lead">경험을 바탕으로 생각하고, 도전을 통해 성장하는 디자이너</p>
           <p>다양한 실무 경험에서 얻은 책임감과 문제 해결 능력을 바탕으로<br>새로운 시각과 아이디어를 디자인에 담아냅니다.</p>
           <p>작은 디테일도 놓치지 않고, 더 나은 결과를 위해 고민하고 개선하는 과정을 중요하게 생각합니다.</p>
           <p>기획부터 구현까지 다양한 변화 속에서 스스로 완성해나가며 성장하는 디자이너를 지향합니다.</p>
@@ -282,6 +294,12 @@
           </button>
 
           <button class="artwork__slide" type="button" data-title="Poster" data-action="popup" data-src=""
+            data-kind="poster" data-poster="poster-detail-4" aria-label="아트워크 4 자세히 보기">
+            <img src="images/poster4.jpg" alt="아트워크 4">
+            <p class="artwork__placeholder">Poster<br><span class="title">WHISKY</span></p>
+          </button>
+
+          <button class="artwork__slide" type="button" data-title="Poster" data-action="popup" data-src=""
             data-kind="poster" data-poster="poster-detail-3" aria-label="아트워크 3 자세히 보기">
             <img src="images/poster3.jpg" alt="아트워크 3">
             <p class="artwork__placeholder">Poster<br><span class="title">SPARKLING WATER</span></p>
@@ -367,7 +385,8 @@
             <p class="section-subtitle">Reels &amp; Videos</p>
 
             <p class="reels__scroll">Scroll Down ↓</p><!-- 왼쪽 영상: data-video에 경로를 넣으면 무음 자동재생됩니다. -->
-            <div class="reels__featured" data-autoplay data-video="" role="img" aria-label="대표 영상 준비 중"></div>
+            <div class="reels__featured" data-autoplay data-video="/images/section4_left.mp4" role="img"
+              aria-label="editing"></div>
           </div>
 
         </aside>
@@ -388,8 +407,8 @@
             <button style="--reels-image-ratio: 1920 / 1080;" type="button" class="reels__item reels__item--landscape"
               data-action="popup" data-kind="video" data-src="images/interview.mp4" data-title="PULSE_Interview"
               aria-label="영상 3 팝업 열기">
-              <img width="1920" height="1080" class="reels__thumbnail" src="images/thumb_interview.png" alt="INTERVIEW"
-                loading="lazy">
+              <img width="1920" height="1080" class="reels__thumbnail" src="./images/thumb_interview.png"
+                alt="INTERVIEW" loading="lazy">
               <span class="reels__play" aria-hidden="true">▶</span>
             </button>
             <!-- 영상 6: 사진 img src / 영상 data-src -->
@@ -404,7 +423,7 @@
                  data-src="images/영상파일.mp4"에 영상 경로, data-title에 제목을 입력하세요.
                  빈 data-src는 팝업에 준비 중 안내를 표시합니다. -->
             <button style="--reels-image-ratio: 1920 / 1080;" type="button" class="reels__item reels__item--landscape"
-              data-action="popup" data-kind="video" data-src="images/tom_ford.mp4" data-title="TOM FORD"
+              data-action="popup" data-kind="video" data-src="images/tom_ford.mp4" data-title="Perfume Commercial"
               aria-label="영상 8 팝업 열기">
               <img width="600" height="400" class="reels__thumbnail" src="./images/thumb_tom_ford.png"
                 alt="새 가로 영상 썸네일 준비 중" loading="lazy">
@@ -424,15 +443,15 @@
             <button style="--reels-image-ratio: 1080 / 1920;" type="button" class="reels__item reels__item--portrait"
               data-action="popup" data-kind="video" data-src="images/dessert.mp4" data-title="Sweet Industry"
               aria-label="영상 4 팝업 열기">
-              <img width="1080" height="1920" class="reels__thumbnail" src="images/thumb_dessert.png" alt="DESSERT"
+              <img width="1080" height="1920" class="reels__thumbnail" src="./images/thumb_dessert.png" alt="DESSERT"
                 loading="lazy">
               <span class="reels__play" aria-hidden="true">▶</span>
             </button>
             <!-- 영상 5: 사진 img src / 영상 data-src -->
             <button style="--reels-image-ratio: 1280 / 720;" type="button" class="reels__item reels__item--landscape"
               data-action="popup" data-kind="video" data-src="images/sparkling_water.mp4"
-              data-title="Sparkling water Ad" aria-label="영상 5 팝업 열기">
-              <img width="1280" height="720" class="reels__thumbnail" src="./images/thumb_sparkling_Water.png"
+              data-title="Sparkling Water Ad" aria-label="영상 5 팝업 열기">
+              <img width="1280" height="720" class="reels__thumbnail" src="./images/thumb_sparkling_water.png"
                 alt="SPARKLING_WATER" loading="lazy">
               <span class="reels__play" aria-hidden="true">▶</span>
             </button>
@@ -576,7 +595,7 @@
           <h4>DESIGN CONCEPT</h4>
           <!-- 설명은 p 단위로 추가할 수 있습니다. -->
           <p>90년대 힙합의 황금기를 모티브로 제작한 페스티벌 포스터.</p>
-          <p>거친 종이 질감과 흑백 콜라주를 통해 올드스쿨 감성을 살리고<br>강렬한 컬러 대비와 볼드한 타이포그래피로<br>스트리트 문화 특유의 자유롭고 반항적인 에너지를 표현.</p>
+          <p>거친 종이 질감과 흑백 콜라주를 통해 올드스쿨 감성을 살리고<br>강렬한 컬러 대비와 볼드한 타이포그래피로<br>스트리트 문화 특유의 자유롭고 반항적인 에너지를 표현</p>
         </section>
         <section class="poster-detail__section">
           <h4>PROJECT INFO</h4>
@@ -652,7 +671,7 @@
           <!-- 설명은 p 단위로 추가할 수 있습니다. -->
           <p>탄산수 특유의 청량감과 짜릿함을 시각화한 제품 광고 포스터</p>
           <p>브랜드의 시그니처 컬러인 블루를 중심으로 투명한 기포와 물방울을 활용해 시원하고 생동감 있는 분위기를 연출</p>
-          <p>역동적인 타이포그래피와 입체적인 제품 배치를 통해 탄산의 에너지와 제품의 특징을 강조.</p>
+          <p>역동적인 타이포그래피와 입체적인 제품 배치를 통해 탄산의 에너지와 제품의 특징을 강조</p>
         </section>
         <section class="poster-detail__section">
           <h4>PROJECT INFO</h4>
@@ -675,6 +694,47 @@
       </div>
     </article>
   </template>
+
+
+  <!-- 포스터 3: 이미지 src, 제목 h3, 부제, DESIGN CONCEPT 문단, PROJECT INFO의 dd를 수정하세요.
+     팝업 이미지는 썸네일과 별도입니다. 다른 이미지를 쓰려면 아래 img src만 변경하세요. -->
+  <template id="poster-detail-4">
+    <article class="poster-detail">
+      <img class="poster-detail__image" src="images/poster4.jpg" alt="Whisky 포스터" width="420" height="560">
+      <div class="poster-detail__copy">
+        <!-- 작품 제목과 부제 -->
+        <h3>LAGAVULIN</h3>
+        <p class="poster-detail__subtitle">Whisky Advertising Poster</p>
+        <section class="poster-detail__section">
+          <h4>DESIGN CONCEPT</h4>
+          <!-- 설명은 p 단위로 추가할 수 있습니다. -->
+          <p>라가불린 16년 위스키 특유의 깊고 묵직한 풍미를 시각화한 제품 광고 포스터</p>
+          <p>짙은 블랙과 앰버 컬러를 중심으로 거친 텍스처를 활용해 스모키한 풍미와 클래식한 브랜드 이미지를 표현</p>
+          <p>볼드한 타이포그래피와 제품 중심의 레이아웃을 통해 라가불린의 강렬한 개성과 오랜 전통을 강조</p>
+        </section>
+        <section class="poster-detail__section">
+          <h4>PROJECT INFO</h4>
+          <!-- dd 안의 내용을 작품 정보로 변경하세요. -->
+          <dl class="poster-detail__info">
+            <div>
+              <dt>Category</dt>
+              <dd>Poster Design</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>Figma</dd>
+            </div>
+            <div>
+              <dt>Year</dt>
+              <dd>2026</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </article>
+  </template>
+
+
 
 
   <!-- 카드뉴스 편집: 주제별 template 안의 이미지(최대 6장)와 설명을 수정하세요. -->
