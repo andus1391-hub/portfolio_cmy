@@ -22,7 +22,7 @@
   --footer-dark: #2e2f35;
   --footer-muted: #d5d5db;
   --font-title: 'Anton', 'Arial Narrow', sans-serif;
-  --font-body: 'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;
+  --font-body: 'Pretendard Variable', Pretendard;
   --title-large: clamp(48px, 5vw, 96px);
   --title-about: clamp(40px, 3.4vw, 64px);
   --paper: #f4f7f7;
@@ -98,6 +98,7 @@ a:focus-visible,
 
 .inner {
   width: min(var(--inner), calc(100% - var(--gutter)*2));
+  
   margin-inline: auto
 }
 
@@ -190,8 +191,8 @@ a:focus-visible,
 .about__grid {
   display: grid;
   grid-template-columns: 1fr 1.12fr .98fr;
-  gap: 65px;
-  align-items: start
+  gap: 25px;
+  align-items: start;
 }
 
 .about__portrait {
@@ -251,7 +252,8 @@ a:focus-visible,
 }
 
 .about__journey p {
-  font-size: 16px
+  font-size: 18px;
+  font-weight: 500;
 }
 
 /* 04. Branding: 각 section의 track과 버튼을 독립적으로 제어 */
@@ -363,7 +365,7 @@ a:focus-visible,
 }
 
 .project-card p {
-  font-size: 15px;
+  font-size: 16px;
   margin-top: 30px;
   height: 50px;
 }
@@ -1429,14 +1431,25 @@ a:focus-visible,
   background: var(--white);
   z-index: -1;
 }
-
+/* =================프로필 영상========================= */
 .about__portrait {
   grid-column: 1;
   grid-row: 1;
   border: 0;
   background: var(--white);
-  align-self: stretch;
+    align-self: center;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
+
+.about__portrait video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 445 / 600;
+  object-fit: cover;
+}
+/*================================= 프로필 영상================== */
 
 .about__copy {
   grid-column: 2;
@@ -1447,7 +1460,7 @@ a:focus-visible,
 .about__journey {
   grid-column: 3;
   grid-row: 1;
-  padding: 26px 28px 28px 0;
+  padding: 26px 28px 28px 22px;
 }
 
 .about__copy h1,
@@ -1458,13 +1471,14 @@ a:focus-visible,
 
 .about__lead {
   margin: 20px 0 48px;
-  font-size: 21px;
+  font-size: 22px;
   line-height: 1.55;
 }
 
 .about__copy>p:not(.about__lead) {
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.7;
+  font-weight: 500;
 }
 
 .about__tools h2 {
@@ -1477,9 +1491,9 @@ a:focus-visible,
 }
 
 .about__journey h3 {
-  font-family: var(--font-body);
+  font-family: "Anton", sans-serif;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.55;
   overflow-wrap: break-word;
 }
@@ -1855,6 +1869,9 @@ a:focus-visible,
   .about__portrait {
     grid-column: auto;
     grid-row: auto;
+     width: 75%;
+  max-width: 340px;
+  justify-self: center;
   }
 
   .about__copy {
@@ -2556,11 +2573,11 @@ html {
   }
 
   .reels__column--right>.reels__item:nth-child(4) {
-    margin-top: -68px;
+    margin-top: 22px;
   }
 
   .reels__column--left>.reels__item:nth-child(4) {
-    margin-top: 100px;
+    margin-top: 7px;
   }
 }
 
@@ -2858,7 +2875,7 @@ html {
   height: 560px;
   max-height: none;
   object-fit: contain;
-  box-shadow: 9px 9px 12px rgb(0 0 0 / 23%);
+  /* box-shadow: 9px 9px 12px rgb(0 0 0 / 23%); */
 }
 
 .poster-detail__copy {
@@ -3478,13 +3495,14 @@ html {
   border-radius: 999px;
   font: 600 26px/1.25 var(--font-body);
 }
-.brand-redesign__link{
+
+.brand-redesign__link {
   transition: all 0.3s;
 }
 
-.brand-redesign__link:hover{
+.brand-redesign__link:hover {
   transform: translate(5px, -5px);
-   box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
 
 }
 
@@ -3596,4 +3614,52 @@ html {
   visibility: hidden;
   position: fixed;
   pointer-events: none;
+}
+
+/* 릴스 팝업 닫기 버튼: 배경 없이 표시 */
+.media-dialog--reels [data-dialog-close] {
+  background: transparent;
+}
+
+/* 헤더 로고: SVG 원본 비율 유지 */
+.site-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  min-height: 44px;
+  margin-right: 28px;
+  transform: translate(88px,0px);
+}
+
+.site-logo img {
+  display: block;
+  width: 44px;
+  height: auto;
+  object-fit: contain;
+}
+
+.site-header .site-nav {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .site-logo {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    transform: translateX(-50%);
+    margin: 0;
+    width: 36px;
+  }
+
+  .site-logo img {
+    width: 36px;
+  }
+
+  .site-header .menu-toggle {
+    order: 1;
+    margin-right: auto;
+  }
 }
