@@ -1546,6 +1546,10 @@ a:focus-visible,
   line-height: 1.6;
 }
 
+#section2 .branding__heading p {
+color: #fff;
+}
+
 .branding__controls button {
   color: var(--ink);
   background: var(--white);
@@ -3662,4 +3666,35 @@ html {
     order: 1;
     margin-right: auto;
   }
+}
+/* 반응형 넘침 보정: 아트워크 컨트롤과 릴스 영역에만 적용 */
+#section3 .artwork__controls { min-width: 0; max-width: 100%; }
+#section3 .artwork__controls > button { flex-shrink: 0; }
+#section3 .artwork__dots { min-width: 0; flex-wrap: wrap; row-gap: 14px; }
+#section3 .artwork__dots button { flex-shrink: 0; }
+@media (max-width: 1200px) {
+  #section3 .artwork__controls { gap: 12px; }
+  #section3 .artwork__dots { padding-inline: 8px; column-gap: 16px; }
+}
+/* 넓은 PC의 기존 규격은 유지하고, 좁은 PC/태블릿만 이너 안에 맞춥니다. */
+@media (min-width: 601px) and (max-width: 1800px) {
+  #section4 .reels__grid { grid-template-columns: 34% minmax(0, 1fr); }
+  #section4 .reels__sidebar { min-width: 0; }
+  #section4 .reels__gallery {
+    min-width: 0; width: 100%; container-type: inline-size;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    --reels-column-gap: clamp(20px, 3vw, 56px);
+  }
+  #section4 .reels__column--left { width: 150%; gap: 13.54cqw; }
+  #section4 .reels__column--right { width: 100%; gap: 11.36cqw; padding-top: 27.46cqw; }
+  #section4 .reels__column > .reels__item--portrait { width: 66.6667%; }
+  #section4 .reels__column > .reels__item--landscape { width: 100%; }
+  #section4 .reels__column--right > .reels__item:nth-child(2) { margin-top: 2.84cqw; }
+  #section4 .reels__column--left > .reels__item:nth-child(3) { margin-top: -8.52cqw; }
+  #section4 .reels__column--right > .reels__item:nth-child(3) { margin-top: -6.63cqw; }
+  #section4 .reels__column--right > .reels__item:nth-child(4) { margin-top: -6.44cqw; }
+  #section4 .reels__column--left > .reels__item:nth-child(4) { margin-top: 0; }
+}
+@media (max-width: 600px) {
+  #section4 .reels__gallery { width: 100%; max-width: 100%; padding-right: 0; }
 }
