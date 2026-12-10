@@ -317,7 +317,9 @@ document.querySelectorAll('[data-action]').forEach(trigger => {
     const isPoster = trigger.dataset.kind === 'poster';
     dialog.classList.toggle('media-dialog--poster', isPoster);
     if (isPoster) fitPosterDialog();
-    dialog.querySelector('[data-dialog-close]').textContent = (isPoster || isCardNews) ? 'close x' : '닫기 ×';
+    const isReel = trigger.classList.contains('reels__item');
+    dialog.classList.toggle('media-dialog--reels', isReel);
+   dialog.querySelector('[data-dialog-close]').textContent = (isPoster || isCardNews) ? 'close x' : (isReel ? 'CLOSE' : '닫기 ×');
     returnFocus = trigger;
     playingBeforeDialog = [...document.querySelectorAll('video')].filter(video => !video.paused);
     playingBeforeDialog.forEach(video => video.pause());
