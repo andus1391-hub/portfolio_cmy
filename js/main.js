@@ -294,6 +294,35 @@ function renderCardNews(trigger) {
   viewport.addEventListener('lostpointercapture', finish);
   show(0);
 }
+// 
+
+
+// 릴스 영상 사전 로딩
+const reelVideos = new Map();
+
+const reelObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+
+    const src = entry.target.dataset.src;
+    if (!src || reelVideos.has(src)) return;
+
+    const video = document.createElement('video');
+    video.preload = 'auto';
+    video.src = src;
+    video.load();
+
+    reelVideos.set(src, video);
+    reelObserver.unobserve(entry.target);
+  });
+}, { rootMargin: '200px' });
+
+document.querySelectorAll('.reels__item').forEach(item => {
+  reelObserver.observe(item);
+});
+// 
+
+
 
 document.querySelectorAll('[data-action]').forEach(trigger => {
   const clickArea = trigger.closest('.project-card') || trigger;
@@ -319,7 +348,7 @@ document.querySelectorAll('[data-action]').forEach(trigger => {
     if (isPoster) fitPosterDialog();
     const isReel = trigger.classList.contains('reels__item');
     dialog.classList.toggle('media-dialog--reels', isReel);
-   dialog.querySelector('[data-dialog-close]').textContent = (isPoster || isCardNews || isReel) ? 'close x' : '닫기 ×';
+    dialog.querySelector('[data-dialog-close]').textContent = (isPoster || isCardNews || isReel) ? 'close x' : '닫기 ×';
     returnFocus = trigger;
     playingBeforeDialog = [...document.querySelectorAll('video')].filter(video => !video.paused);
     playingBeforeDialog.forEach(video => video.pause());
@@ -336,7 +365,17 @@ document.querySelectorAll('[data-action]').forEach(trigger => {
     } else if (!src) {
       const message = document.createElement('p'); message.textContent = '콘텐츠 준비 중입니다.'; dialogBody.append(message);
     } else if (trigger.dataset.kind === 'video') {
-      const video = makeVideo(src); video.controls = true; video.loop = false; video.muted = false;
+
+      // 릴스로딩 수정
+      // const video = makeVideo(src); video.controls = true; video.loop = false; video.muted = false;
+      const video = reelVideos.get(src) || makeVideo(src);
+      reelVideos.delete(src);
+      video.controls = true;
+      video.loop = false;
+      video.muted = false;
+      video.playsInline = true;
+      // 릴스로딩 수정
+
       // 릴스 팝업 크기는 실제 영상 메타데이터의 가로·세로 비율로 보정합니다.
       if (trigger.classList.contains('reels__item')) {
         video.addEventListener('loadedmetadata', () => {
@@ -397,16 +436,16 @@ dialog.addEventListener('close', () => {
 
 // 커스텀 마우스 커서
 (() => {
-    const media = window.matchMedia(
-        '(min-width: 1201px) and (hover: hover) and (pointer: fine)'
-    );
+  const media = window.matchMedia(
+    '(min-width: 1201px) and (hover: hover) and (pointer: fine)'
+  );
 
-    const cursor = document.createElement('div');
+  const cursor = document.createElement('div');
 
-    cursor.className = 'custom-cursor';
-    cursor.setAttribute('aria-hidden', 'true');
+  cursor.className = 'custom-cursor';
+  cursor.setAttribute('aria-hidden', 'true');
 
-    cursor.innerHTML = `
+  cursor.innerHTML = `
         <svg viewBox="0 0 594 599"
              width="22" height="24"
              style="overflow:visible">
@@ -415,90 +454,90 @@ dialog.addEventListener('close', () => {
         </svg>
     `;
 
-    document.body.appendChild(cursor);
+  document.body.appendChild(cursor);
 
-    const hideCursor = () => {
-        cursor.classList.remove('is-visible');
-        document.documentElement.classList.remove(
-            'custom-cursor-active'
-        );
-    };
+  const hideCursor = () => {
+    cursor.classList.remove('is-visible');
+    document.documentElement.classList.remove(
+      'custom-cursor-active'
+    );
+  };
 
-    document.addEventListener('pointermove', e => {
+  document.addEventListener('pointermove', e => {
 
-        if (!media.matches ||
-            e.pointerType !== 'mouse' ||
-            document.querySelector('.media-dialog[open]')) {
-            hideCursor();
-            return;
-        }
+    if (!media.matches ||
+      e.pointerType !== 'mouse' ||
+      document.querySelector('.media-dialog[open]')) {
+      hideCursor();
+      return;
+    }
 
-        document.documentElement.classList.add(
-            'custom-cursor-active'
-        );
-
-        cursor.classList.add('is-visible');
-
-        cursor.style.left = `${e.clientX - 4.26}px`;
-        cursor.style.top = `${e.clientY - 1.72}px`;
-
-        const target = document.elementFromPoint(
-            e.clientX, e.clientY
-        );
-
-        const hoverTarget = target?.closest(
-            'a[href], button:not(:disabled), .project-card, [data-action]:not(:disabled)'
-        );
-
-        cursor.classList.toggle(
-            'is-hover', !!hoverTarget
-        );
-    });
-
-    document.documentElement.addEventListener(
-        'pointerleave', hideCursor
+    document.documentElement.classList.add(
+      'custom-cursor-active'
     );
 
-    window.addEventListener('blur', hideCursor);
-    media.addEventListener('change', hideCursor);
+    cursor.classList.add('is-visible');
 
-    document.addEventListener('click', e => {
+    cursor.style.left = `${e.clientX - 4.26}px`;
+    cursor.style.top = `${e.clientY - 1.72}px`;
 
-        if (!media.matches || e.detail === 0 ||
-            document.querySelector('.media-dialog[open]') ||
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const target = document.elementFromPoint(
+      e.clientX, e.clientY
+    );
 
-        for (let i = 0; i < 6; i++) {
+    const hoverTarget = target?.closest(
+      'a[href], button:not(:disabled), .project-card, [data-action]:not(:disabled)'
+    );
 
-            const spark = document.createElement('div');
-            const angle = i * Math.PI / 3;
+    cursor.classList.toggle(
+      'is-hover', !!hoverTarget
+    );
+  });
 
-            spark.className = 'cursor-spark';
+  document.documentElement.addEventListener(
+    'pointerleave', hideCursor
+  );
 
-            spark.style.left = `${e.clientX}px`;
-            spark.style.top = `${e.clientY}px`;
+  window.addEventListener('blur', hideCursor);
+  media.addEventListener('change', hideCursor);
 
-            spark.style.setProperty(
-                '--dx', `${Math.cos(angle) * 15}px`
-            );
+  document.addEventListener('click', e => {
 
-            spark.style.setProperty(
-                '--dy', `${Math.sin(angle) * 15}px`
-            );
+    if (!media.matches || e.detail === 0 ||
+      document.querySelector('.media-dialog[open]') ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-            spark.style.setProperty(
-                '--angle', `${i * 60 + 90}deg`
-            );
+    for (let i = 0; i < 6; i++) {
 
-            document.body.appendChild(spark);
+      const spark = document.createElement('div');
+      const angle = i * Math.PI / 3;
 
-            spark.addEventListener(
-                'animationend', () => spark.remove()
-            );
+      spark.className = 'cursor-spark';
 
-            setTimeout(() => spark.remove(), 400);
-        }
-    });
+      spark.style.left = `${e.clientX}px`;
+      spark.style.top = `${e.clientY}px`;
+
+      spark.style.setProperty(
+        '--dx', `${Math.cos(angle) * 15}px`
+      );
+
+      spark.style.setProperty(
+        '--dy', `${Math.sin(angle) * 15}px`
+      );
+
+      spark.style.setProperty(
+        '--angle', `${i * 60 + 90}deg`
+      );
+
+      document.body.appendChild(spark);
+
+      spark.addEventListener(
+        'animationend', () => spark.remove()
+      );
+
+      setTimeout(() => spark.remove(), 400);
+    }
+  });
 })();
 
 /* ================================= */
@@ -507,42 +546,42 @@ dialog.addEventListener('close', () => {
 
 (() => {
 
-    const menuToggle = document.querySelector('.menu-toggle');
-    const mobileNav = document.querySelector('.site-nav');
+  const menuToggle = document.querySelector('.menu-toggle');
+  const mobileNav = document.querySelector('.site-nav');
 
-    if (!menuToggle || !mobileNav) return;
+  if (!menuToggle || !mobileNav) return;
 
-    function setMobileMenu(open) {
+  function setMobileMenu(open) {
 
-        mobileNav.classList.toggle('is-open', open);
+    mobileNav.classList.toggle('is-open', open);
 
-        menuToggle.setAttribute(
-            'aria-expanded', String(open)
-        );
+    menuToggle.setAttribute(
+      'aria-expanded', String(open)
+    );
 
-        menuToggle.setAttribute(
-            'aria-label',
-            open ? '메뉴 닫기' : '메뉴 열기'
-        );
-    }
+    menuToggle.setAttribute(
+      'aria-label',
+      open ? '메뉴 닫기' : '메뉴 열기'
+    );
+  }
 
-    menuToggle.addEventListener('click', () => {
-        setMobileMenu(
-            !mobileNav.classList.contains('is-open')
-        );
+  menuToggle.addEventListener('click', () => {
+    setMobileMenu(
+      !mobileNav.classList.contains('is-open')
+    );
+  });
+
+  /* 메뉴 클릭 시 자동 닫기 */
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      setMobileMenu(false);
     });
+  });
 
-    /* 메뉴 클릭 시 자동 닫기 */
-    mobileNav.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            setMobileMenu(false);
-        });
+  /* 화면 크기 변경 시 초기화 */
+  window.matchMedia('(max-width: 600px)')
+    .addEventListener('change', () => {
+      setMobileMenu(false);
     });
-
-    /* 화면 크기 변경 시 초기화 */
-    window.matchMedia('(max-width: 600px)')
-        .addEventListener('change', () => {
-            setMobileMenu(false);
-        });
 
 })();
