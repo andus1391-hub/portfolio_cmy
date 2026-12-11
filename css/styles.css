@@ -3376,7 +3376,7 @@ html {
     overflow: hidden;
   }
 
-  #section3 .artwork__slide {
+  /* #section3 .artwork__slide {
     width: 100%;
     height: 100%;
     top: 0;
@@ -3395,7 +3395,35 @@ html {
   #section3 .artwork__slide[data-position='1'] {
     left: 150%;
     top: 0;
-  }
+  } */
+
+#section3 .artwork__slide {
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  transition: transform 520ms cubic-bezier(.22, .61, .36, 1);
+}
+
+#section3 .artwork__slide[data-position='0'] {
+  transform: translate3d(var(--drag-x, 0px), 0, 0);
+}
+
+#section3 .artwork__slide[data-position='-1'] {
+  transform: translate3d(calc(-100% + var(--drag-x, 0px)), 0, 0);
+}
+
+#section3 .artwork__slide[data-position='1'] {
+  transform: translate3d(calc(100% + var(--drag-x, 0px)), 0, 0);
+}
+
+#section3 .artwork__stage .artwork__slide {
+  translate: none;
+}
+
+#section3 .artwork__stage.is-dragging .artwork__slide {
+  transition: none;
+}
 
   #section3 .artwork__slide[data-position='-2'],
   #section3 .artwork__slide[data-position='2'] {
